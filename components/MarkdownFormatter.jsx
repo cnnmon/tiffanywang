@@ -87,8 +87,25 @@ function MarkdownFormatter({ file }) {
         <s key={`s-${key}-${match.index}`}>{match[1]}</s>
       ));
 
+      // Citations [[1](url),[2](url)] -> superscript [1, 2] (before links since syntax nests)
+      parts = applyRegex(parts, /\[((?:\[[^\[\]]+\]\([^)]+\)\s*,?\s*)+)\]/g, (match) => {
+        const refs = [...match[1].matchAll(/\[([^\[\]]+)\]\(([^)]+)\)/g)];
+        return (
+          <sup key={`cite-${key}-${match.index}`} className="text-[0.7em] text-neutral-500">
+            [
+            {refs.map((ref, i) => (
+              <span key={i}>
+                {i > 0 && ','}
+                <Url href={ref[2]}>{ref[1]}</Url>
+              </span>
+            ))}
+            ]
+          </sup>
+        );
+      });
+
       // Links [text](url)
-      parts = applyRegex(parts, /\[([^\]]+)\]\(([^)]+)\)/g, (match) => (
+      parts = applyRegex(parts, /\[([^\[\]]+)\]\(([^)]+)\)/g, (match) => (
         <Url key={`url-${key}-${match.index}`} href={match[2]}>
           {match[1]}
         </Url>

@@ -35,7 +35,7 @@ body {
 a {
   text-decoration: underline;
   cursor: pointer;
-  color: #6a3b7b;
+  color: var(--link-color, #6a3b7b);
 }
 
 h1 {

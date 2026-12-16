@@ -29,7 +29,7 @@ function Principal() {
     >
       <div>
         <h1 className="text-xl">princi/pal</h1>
-        <h2 className="italic text-[#6a3b7b]">a moral dilemma tamagotchi</h2>
+        <h2 className="italic text-gray-700">a moral dilemma tamagotchi</h2>
         <h2 className="text-gray-500">NeurIPS Creative AI 2025</h2>
       </div>
 
@@ -111,7 +111,7 @@ function Principal() {
 
       <section className="space-y-4">
         <h2 className="font-bold">Citation</h2>
-        <pre className="overflow-x-auto whitespace-pre-wrap bg-white/60 p-4">{citation}</pre>
+        <pre className="overflow-x-auto whitespace-pre-wrap bg-gray-100 p-4">{citation}</pre>
       </section>
 
       <div className="flex justify-center">
@@ -126,5 +126,7 @@ function Principal() {
     </motion.div>
   );
 }
+
+Principal.pageBg = '#fff';
 
 export default Principal;

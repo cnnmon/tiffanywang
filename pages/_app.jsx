@@ -25,6 +25,16 @@ function MyApp({ Component, pageProps }) {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  // Pages can override the background and link color, e.g. `Page.pageBg = '#fff'`
+  const { pageBg, linkColor } = Component;
+  useEffect(() => {
+    document.body.style.background = pageBg || '';
+  }, [pageBg]);
+  useEffect(() => {
+    if (linkColor) document.body.style.setProperty('--link-color', linkColor);
+    else document.body.style.removeProperty('--link-color');
+  }, [linkColor]);
+
   // Use custom layout if page defines one
   const getLayout =
     Component.getLayout ||
@@ -40,7 +50,7 @@ function MyApp({ Component, pageProps }) {
               <Link href="/" className="text-xl">
                 <WaveText text="tiffanywang⊹" className="text-3xl" />
               </Link>
-              <div className="flex md:gap-4 md:flex-row flex flex-col">
+              <div className="flex sm:gap-4 sm:flex-row flex flex-col">
                 <Link
                   href="/about"
                   className={twMerge(
@@ -88,7 +98,7 @@ function MyApp({ Component, pageProps }) {
 
             <div
               className="fixed bottom-0 left-0 right-0 h-32 pointer-events-none"
-              style={{ background: 'linear-gradient(to bottom, transparent, #E2DDE6)' }}
+              style={{ background: `linear-gradient(to bottom, transparent, ${pageBg || '#E2DDE6'})` }}
             ></div>
           </div>
         </div>

@@ -183,7 +183,7 @@ export default function Filesys() {
   return (
     <div className="space-y-4">
       <p>
-        A bunch of miscellaneous stuff I've{' '}
+        Miscellaneous stuff I've{' '}
         {TAGS.map(([verb, tag], i) => (
           <span key={tag}>
             <button

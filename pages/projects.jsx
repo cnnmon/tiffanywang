@@ -8,9 +8,11 @@ function Projects() {
       sections={projectSections}
       intro={
         <>
-          <i>“Playing a game is the voluntary attempt to overcome unnecessary obstacles.”</i> —
-          Bernard Suits. Smaller projects live on my{' '}
-          <Url href="https://github.com/cnnmon">GitHub</Url>.
+          <i>“Playing a game is the voluntary attempt to overcome unnecessary obstacles.”</i>
+          <br />— Bernard Suits
+          <br />
+          <br />
+          Smaller projects live on my <Url href="https://github.com/cnnmon">GitHub</Url>.
         </>
       }
     />
