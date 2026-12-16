@@ -46,49 +46,51 @@ function MyApp({ Component, pageProps }) {
 
         <div className="flex justify-center py-10 h-full w-full">
           <div className="w-full max-w-2xl relative p-10 flex flex-col gap-8">
-            <header className="flex justify-between z-[2]">
-              <Link href="/" className="text-xl">
-                <WaveText text="tiffanywang⊹" className="text-3xl" />
-              </Link>
-              <div className="flex sm:gap-4 sm:flex-row flex flex-col">
-                <Link
-                  href="/about"
-                  className={twMerge(
-                    'hover:opacity-100',
-                    router.pathname === '/about' ? 'opacity-100' : 'opacity-60',
-                  )}
-                >
-                  about
+            {!Component.hideHeader && (
+              <header className="flex justify-between z-[2]">
+                <Link href="/" className="text-xl">
+                  <WaveText text="tiffanywang⊹" className="text-3xl" />
                 </Link>
-                <Link
-                  href="/projects"
-                  className={twMerge(
-                    'hover:opacity-100',
-                    router.pathname === '/toys' ? 'opacity-100' : 'opacity-60',
-                  )}
-                >
-                  games
-                </Link>
-                <Link
-                  href="/research"
-                  className={twMerge(
-                    'hover:opacity-100',
-                    router.pathname === '/research' ? 'opacity-100' : 'opacity-60',
-                  )}
-                >
-                  research
-                </Link>
-                <Link
-                  href="/files"
-                  className={twMerge(
-                    'hover:opacity-100',
-                    router.pathname.startsWith('/files') ? 'opacity-100' : 'opacity-60',
-                  )}
-                >
-                  files
-                </Link>
-              </div>
-            </header>
+                <div className="flex sm:gap-4 sm:flex-row flex flex-col">
+                  <Link
+                    href="/about"
+                    className={twMerge(
+                      'hover:opacity-100',
+                      router.pathname === '/about' ? 'opacity-100' : 'opacity-60',
+                    )}
+                  >
+                    about
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className={twMerge(
+                      'hover:opacity-100',
+                      router.pathname === '/toys' ? 'opacity-100' : 'opacity-60',
+                    )}
+                  >
+                    games
+                  </Link>
+                  <Link
+                    href="/research"
+                    className={twMerge(
+                      'hover:opacity-100',
+                      router.pathname === '/research' ? 'opacity-100' : 'opacity-60',
+                    )}
+                  >
+                    research
+                  </Link>
+                  <Link
+                    href="/files"
+                    className={twMerge(
+                      'hover:opacity-100',
+                      router.pathname.startsWith('/files') ? 'opacity-100' : 'opacity-60',
+                    )}
+                  >
+                    files
+                  </Link>
+                </div>
+              </header>
+            )}
 
             <AnimatePresence mode="wait">
               <div key={router.route} className="pb-[200px]">

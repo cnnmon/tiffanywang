@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import FadeImage from '../../components/FadeImage';
 import LazyVideo from '../../components/LazyVideo';
 import Url from '../../components/Url';
@@ -27,6 +28,10 @@ function Principal() {
       transition={{ duration: 0.2, delay: 0.1 }}
       className="space-y-4"
     >
+      <Link href="/files" className="inline-block no-underline">
+        ← back
+      </Link>
+
       <div>
         <h1 className="text-xl">princi/pal</h1>
         <h2 className="italic text-gray-700">a moral dilemma tamagotchi</h2>
@@ -128,5 +133,7 @@ function Principal() {
 }
 
 Principal.pageBg = '#fff';
+Principal.linkColor = '#247BD8';
+Principal.hideHeader = true;
 
 export default Principal;
