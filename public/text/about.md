@@ -8,4 +8,4 @@ Before all that, I grew up in a small town in Ohio with a [big park](https://en.
 
 Want to chat? Reach out at **wangttiffany at gmail dot com**.
 
-Or spot me at: [GitHub ❀](https://github.com/cnnmon), [Twitter ꕤ](https://twitter.com/cnnmonie), [LinkedIn ✿](https://www.linkedin.com/in/wtiffany/), [Scholar ʚɞ](https://scholar.google.com/citations?hl=en&user=p8hhfi4AAAAJ), [CV 𓆟](https://www.ezcv.pro/view/cabbages)
+Or spot me at: [GitHub ❀](https://github.com/cnnmon), [Twitter ꕤ](https://twitter.com/cnnmonie), [LinkedIn ✿](https://www.linkedin.com/in/wtiffany/), [Google Scholar ʚɞ](https://scholar.google.com/citations?hl=en&user=p8hhfi4AAAAJ), [CV 𓆟](https://www.ezcv.pro/view/cabbages)

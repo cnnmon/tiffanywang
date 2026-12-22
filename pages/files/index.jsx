@@ -6,11 +6,15 @@ import { twMerge } from 'tailwind-merge';
 import FadeImage from '../../components/FadeImage';
 import InlineLinks from '../../components/InlineLinks';
 import LazyVideo from '../../components/LazyVideo';
+import Lightbox from '../../components/Lightbox';
 import files from '../../utils/files.json';
 import markdownPreloader from '../../utils/markdownPreloader';
 import { formatTime } from '../../utils/time';
 
-const getFilename = (item) => item.imageUrl.split('/').pop();
+// Posts and custom pages go in the writing column; anything with an imageUrl is gallery art
+const isWriting = (item) => !item.imageUrl && Boolean(item.blog || item.href);
+const getMediaSrc = (item) => item.thumbnailUrl || item.imageUrl || item.thumbnail;
+const GALLERY_SIZES = '(max-width: 1024px) 50vw, 400px';
 
 // Renders **bold** and _italic_ markup as elements; unmatched markers pass through as-is
 const parseInlineMarkup = (text) =>
@@ -44,7 +48,11 @@ function BlogPreview({ item, blogLink }) {
 
   return (
     <button
-      onClick={() => router.push(blogLink)}
+      onClick={() => {
+        // Posts elsewhere (e.g. substack) open in a new tab
+        if (/^https?:/.test(blogLink)) window.open(blogLink, '_blank', 'noopener');
+        else router.push(blogLink);
+      }}
       className="flex items-start gap-3 w-full pt-2 pb-3 text-left hover:opacity-50"
     >
       <span className="flex-1 min-w-0 block">
@@ -69,61 +77,83 @@ function BlogPreview({ item, blogLink }) {
   );
 }
 
-function File({ item }) {
-  if (item.imageUrl) {
-    const isVideo = item.imageUrl.endsWith('.mp4');
-    const src = item.thumbnailUrl || item.imageUrl;
+function GalleryItem({ item, onZoom }) {
+  const src = getMediaSrc(item);
+  const isVideo = src.endsWith('.mp4');
 
-    const media = isVideo ? (
-      <LazyVideo src={src} className="w-full h-full" />
-    ) : (
-      <FadeImage
-        src={src}
-        alt={item.id}
-        width={item.width}
-        height={item.height}
-        sizes="(max-width: 672px) 60vw, 400px"
-        className="w-full"
-      />
-    );
+  const media = isVideo ? (
+    <LazyVideo src={src} className="w-full h-full" />
+  ) : (
+    <FadeImage
+      src={src}
+      alt={item.id}
+      width={item.width}
+      height={item.height}
+      sizes={GALLERY_SIZES}
+      unoptimized={src.endsWith('.gif')}
+      className="w-full"
+    />
+  );
 
-    // Clicking opens the external link if there is one, otherwise the raw original file
-    return (
-      <div>
-        <a
-          href={item.link || item.imageUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`relative group block transition-opacity hover:opacity-70 ${item.link ? 'cursor-ne-resize' : 'cursor-zoom-in'}`}
-        >
-          {/* Reserves the media's true aspect ratio (measured into files.json by
+  // Clicking opens the item's `link` or `href` in a new tab if there is one, otherwise
+  // enlarges the file in place.
+  // Modified clicks (e.g. cmd-click) still open the raw original in a new tab
+  const link = item.link || item.href;
+  const handleClick = (e) => {
+    if (link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onZoom(item);
+  };
+
+  return (
+    <div>
+      <a
+        href={link || item.imageUrl || src}
+        onClick={handleClick}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`relative group block transition-opacity hover:opacity-70 ${link ? 'cursor-ne-resize' : 'cursor-zoom-in'}`}
+      >
+        {/* Reserves the media's true aspect ratio (measured into files.json by
               scripts/measure-media.mjs) so masonry columns never shift as items load */}
-          <div className="bg-gray-100" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
-            {media}
-          </div>
-          {item.link && (
-            <MdOpenInNew className="absolute top-2 right-2 w-4 h-4 text-white drop-shadow opacity-0 group-hover:opacity-100 transition-opacity" />
-          )}
-        </a>
-        <div className="flex justify-between gap-2 text-gray-500 mt-0.5">
-          <p>
-            <InlineLinks text={item.id} />
-          </p>
-          <p className="shrink-0">{item.date}</p>
-        </div>
+        <div style={{ aspectRatio: `${item.width} / ${item.height}` }}>{media}</div>
+        {link && (
+          <MdOpenInNew className="absolute top-2 right-2 w-4 h-4 text-white drop-shadow opacity-0 group-hover:opacity-100 transition-opacity" />
+        )}
+      </a>
+      <div className="flex justify-between gap-2 text-gray-500 mt-0.5">
+        <p>
+          <InlineLinks text={item.id} />
+        </p>
+        <p className="shrink-0">{item.date}</p>
       </div>
-    );
-  }
-
-  // Custom pages (href) sit in the list the same way markdown posts do
-  if (item.blog || item.href) {
-    return <BlogPreview item={item} blogLink={item.href || `/files/${item.id}`} />;
-  }
-
-  return null;
+    </div>
+  );
 }
 
-const COL_COUNT = 2;
+// Two columns on small screens, three once the writing column moves to the side
+function useColumnCount() {
+  const [count, setCount] = useState(2);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1024px)');
+    const update = () => setCount(query.matches ? 3 : 2);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return count;
+}
+
+// Places each item in the currently shortest column so the columns end up roughly even
+function toColumns(items, count) {
+  const cols = Array.from({ length: count }, () => ({ height: 0, items: [] }));
+  items.forEach((item, order) => {
+    const col = cols.reduce((min, c) => (c.height < min.height ? c : min));
+    col.items.push({ item, order });
+    col.height += item.height / item.width + 0.2; // + caption
+  });
+  return cols.map((col) => col.items);
+}
 
 // Verb shown in the intro sentence → tag used in files.json
 const TAGS = [
@@ -150,76 +180,64 @@ export default function Filesys() {
 
   const toggleTag = (tag) => setSelectedTag((prev) => (prev === tag ? null : tag));
 
-  // Blog entries span full width; runs of media items between them form masonry grids
-  const sections = useMemo(() => {
-    const result = [];
-    let run = [];
-    const flushRun = () => {
-      if (run.length === 0) return;
-      const cols = Array.from({ length: COL_COUNT }, () => []);
-      run.forEach((item, i) => cols[i % COL_COUNT].push(item));
-      result.push({ type: 'grid', cols });
-      run = [];
+  const [zoomed, setZoomed] = useState(null);
+  const columnCount = useColumnCount();
+
+  const { writing, columns } = useMemo(() => {
+    const visible = files.filter(
+      (item) => !item.wip && !item.hidden && (!selectedTag || item.tags?.includes(selectedTag)),
+    );
+    const art = visible.filter((item) => !isWriting(item) && getMediaSrc(item));
+    return {
+      writing: visible.filter(isWriting),
+      columns: art.length > 0 ? toColumns(art, columnCount) : [],
     };
-
-    files
-      .filter(
-        (item) => !item.wip && !item.hidden && (!selectedTag || item.tags?.includes(selectedTag)),
-      )
-      .forEach((item) => {
-        if (item.blog || item.href) {
-          flushRun();
-          result.push({ type: 'full', item });
-        } else {
-          run.push(item);
-        }
-      });
-    flushRun();
-    return result;
-  }, [selectedTag]);
-
-  let order = 0;
+  }, [selectedTag, columnCount]);
 
   return (
     <div className="space-y-4">
-      <p>
-        Miscellaneous stuff I've{' '}
-        {TAGS.map(([verb, tag], i) => (
-          <span key={tag}>
-            <button
-              onClick={() => toggleTag(tag)}
-              className={twMerge(
-                'underline underline-offset-2 decoration-dotted hover:opacity-50',
-                selectedTag === tag && 'bg-[#6a3b7b] text-white decoration-solid',
-              )}
-            >
-              {verb}
-            </button>
-            {i < TAGS.length - 1 ? ', ' : ', etc.'}
-          </span>
-        ))}
-      </p>
-      <div className="flex flex-col gap-3">
-        {sections.map((section, sectionIndex) =>
-          section.type === 'full' ? (
-            <FadeIn key={section.item.id} order={order++}>
-              <File item={section.item} />
-            </FadeIn>
-          ) : (
-            <div key={`grid-${sectionIndex}`} className="grid grid-cols-2 gap-2">
-              {section.cols.map((col, colIndex) => (
-                <div key={colIndex} className="flex flex-col gap-3">
-                  {col.map((item) => (
-                    <FadeIn key={item.id} order={order++}>
-                      <File item={item} />
-                    </FadeIn>
-                  ))}
-                </div>
-              ))}
-            </div>
-          ),
+      {/* Art on the left, writing on the right; writing stacks on top on small screens.
+          If a filter empties one side, the other takes the full width */}
+      <div className="flex flex-col lg:flex-row gap-8">
+        {writing.length > 0 && (
+          <section
+            aria-label="writing"
+            className={twMerge(
+              'flex flex-col gap-3',
+              columns.length > 0
+                ? 'lg:order-last lg:w-80 lg:shrink-0 lg:self-start lg:sticky lg:top-10'
+                : 'w-full max-w-2xl',
+            )}
+          >
+            {writing.map((item, order) => (
+              <FadeIn key={item.id} order={order}>
+                <BlogPreview item={item} blogLink={item.href || `/files/${item.id}`} />
+              </FadeIn>
+            ))}
+          </section>
+        )}
+        {columns.length > 0 && (
+          <section aria-label="art" className="flex flex-1 min-w-0 items-start gap-3">
+            {columns.map((col, colIndex) => (
+              <div key={colIndex} className="flex flex-col flex-1 min-w-0 gap-4">
+                {col.map(({ item, order }) => (
+                  <FadeIn key={item.id} order={order}>
+                    <GalleryItem item={item} onZoom={setZoomed} />
+                  </FadeIn>
+                ))}
+              </div>
+            ))}
+          </section>
         )}
       </div>
+      <Lightbox
+        item={zoomed}
+        src={zoomed && (zoomed.imageUrl || getMediaSrc(zoomed))}
+        thumbSizes={GALLERY_SIZES}
+        onClose={() => setZoomed(null)}
+      />
     </div>
   );
 }
+
+Filesys.wide = true;

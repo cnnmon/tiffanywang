@@ -25,6 +25,8 @@ function MyApp({ Component, pageProps }) {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  // Pages can opt into wider content with `Page.wide = true`; the header keeps its
+  // usual width (37rem = max-w-2xl minus the p-10 padding)
   // Pages can override the background and link color, e.g. `Page.pageBg = '#fff'`
   const { pageBg, linkColor } = Component;
   useEffect(() => {
@@ -45,9 +47,14 @@ function MyApp({ Component, pageProps }) {
         </Head>
 
         <div className="flex justify-center py-10 h-full w-full">
-          <div className="w-full max-w-2xl relative p-10 flex flex-col gap-8">
+          <div
+            className={twMerge(
+              'w-full max-w-2xl relative p-10 flex flex-col gap-8',
+              Component.wide && 'max-w-6xl',
+            )}
+          >
             {!Component.hideHeader && (
-              <header className="flex justify-between z-[2]">
+              <header className="flex justify-between z-[2] w-full max-w-[37rem] mx-auto">
                 <Link href="/" className="text-xl">
                   <WaveText text="tiffanywang⊹" className="text-3xl" />
                 </Link>

@@ -31,5 +31,5 @@ we are often traditionally taught to hedge like there is no tomorrow, and that t
 
 adversarial play is about simulating failure in a low-stakes setting. it's about designing arenas of new, interesting ways to be wrong while simultaneously trying to elicit confidence in one's ability to overcome such challenges. while certain games carry over to real-world skills better or worse, games offer a useful sort of microcosm for exploring how we reason under uncertainty, reconsider our beliefs, and discover new ways forward.
 
-── ⋆⋅𖤓⋅⋆ ──
+𖤓
 

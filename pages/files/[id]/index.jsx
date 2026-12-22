@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import MarkdownFormatter from '../../../components/MarkdownFormatter';
@@ -38,6 +39,10 @@ export default function BlogPost() {
       transition={{ duration: 0.2, delay: 0.1 }}
       className="space-y-4"
     >
+      <Link href="/files" className="inline-block no-underline">
+        ← back
+      </Link>
+
       <div>
         <h1 className="text-xl">{id}</h1>
         {subtitle && <h2 className="italic text-[#6a3b7b]">{subtitle}</h2>}

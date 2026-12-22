@@ -5,7 +5,8 @@
         "name": "Bonsai: Designing for Cultivation in AI Interactive Digital Narratives",
         "description": "Cultivating an emergent narrative from author edits.",
         "sublabel": "[Creativity & Cognition 2026 poster](https://dl.acm.org/doi/10.1145/3803784.3816860), [Human-AI Co-Creativity @ ICML 2026](https://mkremins.github.io/publications/Bonsai_HAICC2026.pdf)",
-        "authors": "Tiffany Wang, Max Kreminski"
+        "authors": "Tiffany Wang, Max Kreminski",
+        "image": "/images/bonsai.png"
       },
       {
         "name": "It's Up to Interpretation: Aligning to One's Ever-Shifting Internal State",
@@ -15,9 +16,9 @@
       },
       {
         "name": "Dramamancer: Interactive Narratives with LLM-powered Storylets",
-        "description": "Where human authorship meets AI responsivity in games.",
+        "description": "Where human authorship meets AI mediation in interactive narrative.",
         "image": "/images/drama.mp4",
-        "sublabel": "[UIST 2025](https://dl.acm.org/doi/full/10.1145/3746058.3758995), [I3D 2026](https://dl.acm.org/doi/10.1145/3807895.3807937?__cf_chl_f_tk=SRc5J2N8UjYWpDQmcBNeGwEP5rrdfeUVEBBvqlvZH0s-1782835145-1.0.1.1-s4kmJkvH7kwAf3Br_o53zTiFWTIChDNhvhMEuPVGFiI), [Wordplay @ EMNLP 2025](https://mkremins.github.io/publications/Dramamancer_Wordplay2025.pdf)",
+        "sublabel": "[UIST 2025](https://dl.acm.org/doi/full/10.1145/3746058.3758995), [I3D 2026](https://dl.acm.org/doi/10.1145/3807895.3807937?__cf_chl_f_tk=SRc5J2N8UjYWpDQmcBNeGwEP5rrdfeUVEBBvqlvZH0s-1782835145-1.0.1.1-s4kmJkvH7kwAf3Br_o53zTiFWTIChDNhvhMEuPVGFiI), [Wordplay @ EMNLP 2025](https://mkremins.github.io/publications/Dramamancer_Wordplay2025.pdf), CHI 2027",
         "authors": "Tiffany Wang, Yuqian Sun, Yi Wang, Melissa Roemmele, John Joon Young Chung, Max Kreminski"
       },
       {

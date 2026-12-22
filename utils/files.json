@@ -1,5 +1,13 @@
 [
   {
+    "id": "perception slider",
+    "imageUrl": "/images/self-deception.gif",
+    "tags": ["program", "drawing"],
+    "date": "2026",
+    "width": 380,
+    "height": 250
+  },
+  {
     "id": "caffeine and creativity",
     "href": "https://epicgaming.substack.com/p/caffeine-and-creativity",
     "preview": "on being normal about work",
@@ -8,12 +16,28 @@
     "date": "dec 01 2026"
   },
   {
+    "id": "THE SUITORS AND THE AI PRINCESS",
+    "imageUrl": "/images/suitors.gif",
+    "tags": ["program", "design"],
+    "date": "2026",
+    "width": 380,
+    "height": 250
+  },
+  {
     "id": "would you still love me if everything i said to you came from eavesdropping on other relationships?",
     "href": "/files/intimacy-slop",
     "preview": "an exhibit by tiffany wang and vincent huang",
     "thumbnail": "/images/intimacy-slop-companion.webp",
     "tags": ["program", "design"],
     "hidden": true
+  },
+  {
+    "id": "would you still love me if...",
+    "imageUrl": "/images/wouldyoustillloveme.png",
+    "link": "/files/intimacy-slop",
+    "date": "2026",
+    "width": 910,
+    "height": 1207
   },
   {
     "id": "shrimp for [kernel](https://www.kernelmag.io/)",
@@ -178,9 +202,17 @@
   },
   {
     "id": "walk cycle for [univers(ity)](https://university-game.vercel.app/)",
-    "imageUrl": "/images/walk.mp4",
+    "imageUrl": "/images/me_walk.gif",
     "date": "2023",
-    "width": 800,
+    "width": 300,
+    "height": 394,
+    "tags": ["drawing"]
+  },
+  {
+    "id": "idle cycle for [univers(ity)](https://university-game.vercel.app/)",
+    "imageUrl": "/images/me_idle.gif",
+    "date": "2023",
+    "width": 300,
     "height": 394,
     "tags": ["drawing"]
   },

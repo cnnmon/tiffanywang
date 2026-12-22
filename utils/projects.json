@@ -1,34 +1,20 @@
 [
   {
-    "title": "2024-2026",
+    "title": "2024 - present",
     "list": [
       {
         "name": "tinymysteries",
         "description": "a daily lateral thinking puzzle game",
         "image": "/images/tinymysteries.gif",
         "link": "https://tinymysteries.vercel.app/",
-        "date": "November 2026"
-      },
-      {
-        "name": "THE SUITORS AND THE AI PRINCESS",
-        "description": "a competitive preference-guessing game [beta]",
-        "image": "/images/suitors.gif",
-        "link": "",
-        "date": "September 2026"
-      },
-      {
-        "name": "would you still love me if...",
-        "description": "a two-player game about repurposed data and artificial intimacy.",
-        "image": "/images/wouldyoustillloveme.png",
-        "sublabel": "TIAT epistemologies of slop exhibit",
-        "link": "/files/intimacy-slop",
-        "date": "June 2026"
+        "date": "November 2026",
+        "sublabel": "Collected 10k inquiries"
       },
       {
         "name": "comparefish",
         "description": "a social plotter where you \"fix\" friends' placements.",
         "image": "/images/comparefish.mp4",
-        "sublabel": "3k placements, 600+ plots",
+        "sublabel": "Enabled 600+ custom plots",
         "link": "https://comparefish.site/"
       },
       {
@@ -42,7 +28,6 @@
       {
         "name": "botsbotsbots",
         "description": "a reverse turing test where you must blend in with bots to survive.",
-        "sublabel": "20k plays",
         "image": "/images/botsbotsbots.mp4",
         "link": "https://cnnmon.itch.io/botsbotsbots"
       }
