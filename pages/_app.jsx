@@ -75,7 +75,7 @@ function MyApp({ Component, pageProps }) {
                       router.pathname === '/toys' ? 'opacity-100' : 'opacity-60',
                     )}
                   >
-                    games
+                    projects
                   </Link>
                   <Link
                     href="/research"
@@ -107,7 +107,9 @@ function MyApp({ Component, pageProps }) {
 
             <div
               className="fixed bottom-0 left-0 right-0 h-32 pointer-events-none"
-              style={{ background: `linear-gradient(to bottom, transparent, ${pageBg || '#E2DDE6'})` }}
+              style={{
+                background: `linear-gradient(to bottom, transparent, ${pageBg || '#E2DDE6'})`,
+              }}
             ></div>
           </div>
         </div>
