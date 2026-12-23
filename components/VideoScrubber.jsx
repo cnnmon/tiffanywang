@@ -8,7 +8,7 @@ function VideoScrubber({
   className,
   showTooltip,
   hideTooltip,
-  speed = 1.5,
+  speed, // motion value, so it can change every frame without re-rendering
   scale = 1,
   ...props
 }) {
@@ -154,9 +154,11 @@ function VideoScrubber({
   }, [mousePosition, isHovering, updateVideoTime]);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = speed;
-    }
+    const applySpeed = (rate) => {
+      if (videoRef.current) videoRef.current.playbackRate = rate;
+    };
+    applySpeed(speed.get());
+    return speed.on('change', applySpeed);
   }, [speed]);
 
   // Catch videos that loaded before hydration (e.g. from cache), where loadeddata never fires

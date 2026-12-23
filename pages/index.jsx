@@ -1,7 +1,7 @@
-import { motion, useAnimationControls } from 'framer-motion';
+import { animate, motion, useAnimationControls, useMotionValue } from 'framer-motion';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import VideoScrubber from '../components/VideoScrubber';
 import { useTooltip } from '../hooks/useTooltip';
 
@@ -47,7 +47,8 @@ function IconButton({ icon, delay, onClick, onMouseEnter, onMouseLeave }) {
 function Home() {
   const router = useRouter();
   const { showTooltip, hideTooltip, Tooltip } = useTooltip();
-  const [videoSpeed, setVideoSpeed] = useState(1);
+  const steadySpeed = useRef(1);
+  const videoSpeed = useMotionValue(1);
 
   const handleChat = () => {
     if (prompt("hi! what's up?")) {
@@ -56,7 +57,14 @@ function Home() {
   };
 
   const handleWind = () => {
-    setVideoSpeed((s) => Math.min(s + 0.5, 10));
+    // Each gust surges, then dies down to a steady speed slightly faster than before
+    steadySpeed.current = Math.min(steadySpeed.current + 0.5, 10);
+    const peak = Math.min(steadySpeed.current + 4, 16); // browsers cap playbackRate at 16
+    animate(videoSpeed, [videoSpeed.get(), peak, steadySpeed.current], {
+      duration: 2,
+      times: [0, 0.15, 1],
+      ease: 'easeOut',
+    });
   };
 
   const handleContact = () => {
