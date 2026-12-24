@@ -55,6 +55,12 @@ function Popover({ item, src, thumbSizes, onClose }) {
             ) : (
               <>
                 {/* The gallery's already-cached size shows instantly while the large one loads */}
+                {item.thumbnailUrl?.endsWith('.mp4') && (
+                  <LazyVideo
+                    src={item.thumbnailUrl}
+                    className="absolute inset-0 w-full h-full duration-0"
+                  />
+                )}
                 {!isGif && (
                   <FadeImage
                     src={src}

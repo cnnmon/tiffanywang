@@ -14,7 +14,7 @@ import { formatTime } from '../../utils/time';
 // Posts and custom pages go in the writing column; anything with an imageUrl is gallery art
 const isWriting = (item) => !item.imageUrl && Boolean(item.blog || item.href);
 const getMediaSrc = (item) => item.thumbnailUrl || item.imageUrl || item.thumbnail;
-const GALLERY_SIZES = '(max-width: 1024px) 50vw, 400px';
+const GALLERY_SIZES = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px';
 
 // Renders **bold** and _italic_ markup as elements; unmatched markers pass through as-is
 const parseInlineMarkup = (text) =>
@@ -77,7 +77,8 @@ function BlogPreview({ item, blogLink }) {
   );
 }
 
-function GalleryItem({ item, onZoom }) {
+// wrapCaption drops the date below titles too long to share a line with it
+function GalleryItem({ item, onZoom, wrapCaption }) {
   const src = getMediaSrc(item);
   const isVideo = src.endsWith('.mp4');
 
@@ -121,7 +122,9 @@ function GalleryItem({ item, onZoom }) {
           <MdOpenInNew className="absolute top-2 right-2 w-4 h-4 text-white drop-shadow opacity-0 group-hover:opacity-100 transition-opacity" />
         )}
       </a>
-      <div className="flex justify-between gap-2 text-gray-500 mt-0.5">
+      <div
+        className={`flex justify-between gap-x-2 text-gray-500 mt-0.5 ${wrapCaption ? 'flex-wrap' : ''}`}
+      >
         <p>
           <InlineLinks text={item.id} />
         </p>
@@ -131,15 +134,21 @@ function GalleryItem({ item, onZoom }) {
   );
 }
 
-// Two columns on small screens, three once the writing column moves to the side
+// One interleaved feed of rows on phones, two columns on tablets, three once the writing column
+// moves to the side
 function useColumnCount() {
   const [count, setCount] = useState(2);
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)');
-    const update = () => setCount(query.matches ? 3 : 2);
+    const tablet = window.matchMedia('(min-width: 640px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const update = () => setCount(desktop.matches ? 3 : tablet.matches ? 2 : 1);
     update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    tablet.addEventListener('change', update);
+    desktop.addEventListener('change', update);
+    return () => {
+      tablet.removeEventListener('change', update);
+      desktop.removeEventListener('change', update);
+    };
   }, []);
   return count;
 }
@@ -153,6 +162,51 @@ function toColumns(items, count) {
     col.height += item.height / item.width + 0.2; // + caption
   });
   return cols.map((col) => col.items);
+}
+
+const WIDE_RATIO = 1.25; // Landscape enough to get a row to itself
+const MIN_ROW_RATIO = 1.1; // Rows narrower than this (width / height) would be too tall on a phone
+
+// Groups the phone feed into rows: writing and landscape art stand alone, while taller art
+// waits for the next tall piece so they can share a row
+function toRows(items) {
+  const rows = [];
+  let pending = [];
+  let pendingRatio = 0;
+  items.forEach((item) => {
+    const ratio = item.width / item.height;
+    if (isWriting(item) || ratio >= WIDE_RATIO) {
+      rows.push([item]);
+      return;
+    }
+    pending.push(item);
+    pendingRatio += ratio;
+    if (pending.length > 1 && pendingRatio >= MIN_ROW_RATIO) {
+      rows.push(pending);
+      pending = [];
+      pendingRatio = 0;
+    }
+  });
+  if (pending.length > 0) rows.push(pending);
+  return rows;
+}
+
+// Items grow in proportion to their aspect ratio, so everything in a row is the same height.
+// A leftover row of tall art is narrowed rather than stretched
+function ArtRow({ items, onZoom }) {
+  const ratio = items.reduce((sum, item) => sum + item.width / item.height, 0);
+  return (
+    <div
+      className="flex items-start gap-3"
+      style={{ width: `${Math.min(1, ratio / WIDE_RATIO) * 100}%` }}
+    >
+      {items.map((item) => (
+        <div key={item.id} className="min-w-0" style={{ flex: `${item.width / item.height} 1 0%` }}>
+          <GalleryItem item={item} onZoom={onZoom} wrapCaption={items.length > 1} />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 // Verb shown in the intro sentence → tag used in files.json
@@ -183,53 +237,72 @@ export default function Filesys() {
   const [zoomed, setZoomed] = useState(null);
   const columnCount = useColumnCount();
 
-  const { writing, columns } = useMemo(() => {
+  const { feed, writing, columns } = useMemo(() => {
     const visible = files.filter(
       (item) => !item.wip && !item.hidden && (!selectedTag || item.tags?.includes(selectedTag)),
     );
     const art = visible.filter((item) => !isWriting(item) && getMediaSrc(item));
     return {
+      feed: toRows(visible.filter((item) => isWriting(item) || getMediaSrc(item))),
       writing: visible.filter(isWriting),
       columns: art.length > 0 ? toColumns(art, columnCount) : [],
     };
   }, [selectedTag, columnCount]);
 
+  const isFeed = columnCount === 1;
+
   return (
     <div className="space-y-4">
-      {/* Art on the left, writing on the right; writing stacks on top on small screens.
+      {/* Phones: writing and art interleaved in roughly files.json order */}
+      {isFeed && (
+        <div className="flex flex-col gap-6">
+          {feed.map((row, order) => (
+            <FadeIn key={row[0].id} order={order}>
+              {isWriting(row[0]) ? (
+                <BlogPreview item={row[0]} blogLink={row[0].href || `/files/${row[0].id}`} />
+              ) : (
+                <ArtRow items={row} onZoom={setZoomed} />
+              )}
+            </FadeIn>
+          ))}
+        </div>
+      )}
+      {/* Art on the left, writing on the right; writing stacks on top on tablets.
           If a filter empties one side, the other takes the full width */}
-      <div className="flex flex-col lg:flex-row gap-8">
-        {writing.length > 0 && (
-          <section
-            aria-label="writing"
-            className={twMerge(
-              'flex flex-col gap-3',
-              columns.length > 0
-                ? 'lg:order-last lg:w-80 lg:shrink-0 lg:self-start lg:sticky lg:top-10'
-                : 'w-full max-w-2xl',
-            )}
-          >
-            {writing.map((item, order) => (
-              <FadeIn key={item.id} order={order}>
-                <BlogPreview item={item} blogLink={item.href || `/files/${item.id}`} />
-              </FadeIn>
-            ))}
-          </section>
-        )}
-        {columns.length > 0 && (
-          <section aria-label="art" className="flex flex-1 min-w-0 items-start gap-3">
-            {columns.map((col, colIndex) => (
-              <div key={colIndex} className="flex flex-col flex-1 min-w-0 gap-4">
-                {col.map(({ item, order }) => (
-                  <FadeIn key={item.id} order={order}>
-                    <GalleryItem item={item} onZoom={setZoomed} />
-                  </FadeIn>
-                ))}
-              </div>
-            ))}
-          </section>
-        )}
-      </div>
+      {!isFeed && (
+        <div className="flex flex-col lg:flex-row gap-8">
+          {writing.length > 0 && (
+            <section
+              aria-label="writing"
+              className={twMerge(
+                'flex flex-col gap-3',
+                columns.length > 0
+                  ? 'lg:order-last lg:w-80 lg:shrink-0 lg:self-start lg:sticky lg:top-10'
+                  : 'w-full max-w-2xl',
+              )}
+            >
+              {writing.map((item, order) => (
+                <FadeIn key={item.id} order={order}>
+                  <BlogPreview item={item} blogLink={item.href || `/files/${item.id}`} />
+                </FadeIn>
+              ))}
+            </section>
+          )}
+          {columns.length > 0 && (
+            <section aria-label="art" className="flex flex-1 min-w-0 items-start gap-3">
+              {columns.map((col, colIndex) => (
+                <div key={colIndex} className="flex flex-col flex-1 min-w-0 gap-4">
+                  {col.map(({ item, order }) => (
+                    <FadeIn key={item.id} order={order}>
+                      <GalleryItem item={item} onZoom={setZoomed} />
+                    </FadeIn>
+                  ))}
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+      )}
       <Lightbox
         item={zoomed}
         src={zoomed && (zoomed.imageUrl || getMediaSrc(zoomed))}

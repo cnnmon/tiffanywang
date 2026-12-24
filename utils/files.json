@@ -2,10 +2,11 @@
   {
     "id": "perception slider",
     "imageUrl": "/images/self-deception.gif",
+    "thumbnailUrl": "/images/self-deception-thumb.mp4",
     "tags": ["program", "drawing"],
     "date": "2026",
     "width": 380,
-    "height": 250
+    "height": 246
   },
   {
     "id": "caffeine and creativity",
@@ -18,10 +19,11 @@
   {
     "id": "THE SUITORS AND THE AI PRINCESS",
     "imageUrl": "/images/suitors.gif",
+    "thumbnailUrl": "/images/suitors-thumb.mp4",
     "tags": ["program", "design"],
     "date": "2026",
     "width": 380,
-    "height": 250
+    "height": 256
   },
   {
     "id": "would you still love me if everything i said to you came from eavesdropping on other relationships?",
@@ -85,15 +87,6 @@
     "tags": ["drawing"],
     "width": 1640,
     "height": 2360
-  },
-  {
-    "id": "a lactose-full journaling app",
-    "imageUrl": "/images/milkt.png",
-    "link": "https://github.com/cnnmon/milktea",
-    "date": "2025",
-    "tags": ["program"],
-    "width": 276,
-    "height": 242
   },
   {
     "id": "roommate personality quiz",
@@ -185,7 +178,7 @@
     "tags": ["model"]
   },
   {
-    "id": "bike, i love baywheels",
+    "id": "i love baywheels",
     "imageUrl": "/images/bike.png",
     "date": "2023",
     "width": 1368,
