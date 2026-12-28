@@ -34,6 +34,14 @@
     "height": 256
   },
   {
+    "id": "islands",
+    "imageUrl": "/images/islands.gif",
+    "tags": ["program", "3d"],
+    "date": "2026",
+    "width": 300,
+    "height": 200
+  },
+  {
     "id": "would you still love me if everything i said to you came from eavesdropping on other relationships?",
     "href": "/files/intimacy-slop",
     "preview": "an exhibit by tiffany wang and vincent huang",
