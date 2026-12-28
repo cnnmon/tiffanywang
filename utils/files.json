@@ -1,5 +1,13 @@
 [
   {
+    "id": "self-deception machine",
+    "href": "https://selfdeceptionmachine.vercel.app/",
+    "preview": "on DIY mental models",
+    "thumbnail": "/images/self-deception-machine.png",
+    "tags": ["writing"],
+    "date": "dec 20 2026"
+  },
+  {
     "id": "perception slider",
     "imageUrl": "/images/self-deception.gif",
     "thumbnailUrl": "/images/self-deception-thumb.mp4",
