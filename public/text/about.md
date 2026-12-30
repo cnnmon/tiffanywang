@@ -1,4 +1,4 @@
-Hi, I'm Tiffany! I'm a first-year graduate student at the [MIT Media Lab](https://www.media.mit.edu/) advised by Pat Pataranutaporn. I'm interested in how computational environments can help us study creativity, alignment, and sociality. I also [make games](https://cnnmon.itch.io/) (1.7M+ plays).
+Hi, I'm Tiffany! I'm a first-year graduate student at the [MIT Media Lab](https://www.media.mit.edu/) advised by Pat Pataranutaporn. I'm interested in how playful computational environments can help us study creativity, alignment, and sociality. I also [make games](https://cnnmon.itch.io/) (1.7M+ plays).
 
 Previously, I was a research engineer at [Midjourney](https://www.midjourney.com/) working with [Max Kreminski](https://mkremins.github.io/), affiliated with the Storytelling Lab. I completed my bachelor's degree in Computer Science at UC Berkeley.
 
